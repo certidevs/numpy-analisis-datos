@@ -156,8 +156,8 @@ El flujo de comprobación está en
 [`.github/workflows/comprobar.yml`](.github/workflows/comprobar.yml): instala
 las bibliotecas, descarga los datos, ejecuta todos los cuadernos y todos los
 scripts del repositorio, y pasa las pruebas de las plantillas. Las prácticas,
-que se rellenan a mano, solo se comprueban de que compilan; lo que se ejecuta es
-su solución.
+que se rellenan a mano, solo se mira que compilan; lo que se ejecuta es su
+solución.
 
 ## Los datos: Brújula
 
