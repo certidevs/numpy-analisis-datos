@@ -24,8 +24,12 @@ jobs:
         run: |
           while IFS= read -r script; do
             # Las prácticas se rellenan a mano: se comprueba que compilan y se
-            # ejecuta su solución, en soluciones/.
-            case "$script" in */practicas/practica_*.py) uv run python -m py_compile "$script"; continue ;; esac
+            # ejecuta su solución, en soluciones/. Las pruebas de las plantillas
+            # no son scripts: las ejecuta pytest.
+            case "$script" in
+              */practicas/practica_*.py) uv run python -m py_compile "$script"; continue ;;
+              */pruebas/*.py) continue ;;
+            esac
             echo "::group::$script"
             uv run python "$script"
             echo "::endgroup::"
@@ -38,3 +42,6 @@ jobs:
             uv run jupyter nbconvert --to notebook --execute --stdout "$cuaderno" > /dev/null
             echo "::endgroup::"
           done < <(find . -name '*.ipynb' -not -path './.venv/*' -not -path '*/.ipynb_checkpoints/*' | sort)
+
+      - name: Ejecutar las pruebas de las plantillas
+        run: uv run pytest -q

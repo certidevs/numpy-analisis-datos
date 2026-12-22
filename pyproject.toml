@@ -1,7 +1,7 @@
 [project]
 name = "numpy-analisis-datos"
 version = "0.1.0"
-description = "Código, datos y prácticas del curso NumPy para análisis de datos de CertiDevs: arrays, condiciones y simulación, con los datos de Brújula"
+description = "Código, datos y prácticas del curso de NumPy de CertiDevs: arrays, broadcasting, estadística, álgebra lineal e integración con pandas"
 requires-python = ">=3.12"
 dependencies = [
     "ipykernel>=6.29",
@@ -13,6 +13,7 @@ dependencies = [
 [dependency-groups]
 comprobacion = [
     "nbconvert>=7.16",
+    "pytest>=8.3",
 ]
 
 [tool.uv]

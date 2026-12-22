@@ -11,6 +11,8 @@ datos/LEEME.txt
 *.jpg
 *.pdf
 *.npy
+*.npz
+*.parquet
 resultados/
 mensuales/
 ventas/
@@ -23,6 +25,9 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 *.egg-info/
+
+# Claves y variables de entorno
+.env
 
 # Cuadernos: solo se suben sin ejecutar
 .ipynb_checkpoints/
